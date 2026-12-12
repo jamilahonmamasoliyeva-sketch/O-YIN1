@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>MASHINA — Cheksiz yo‘l</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🏁</span><span>MASHINA</span></div>
+      <div class="top-stats"><span>🪙 <b id="coins">0</b></span><span>🏆 <b id="best">0</b> m</span></div>
+    </header>
+
+    <section id="menu" class="screen menu-screen">
+      <div class="hero">
+        <div class="eyebrow">CHEKSIZ YO‘L • ARCADE RACING</div>
+        <h1>MASHINA</h1>
+        <p>Yo‘l tugamaydi. Rekord esa seniki bo‘lishi mumkin!</p>
+        <div class="showcase">
+          <div class="car-display"><img class="car-art" src="tiko.svg" alt="Tiko mashinasi"><span>BEPUL TIKO</span></div>
+          <div class="car-display"><img class="car-art" src="cobalt.svg" alt="Cobalt mashinasi"><span>COBALT</span></div>
+          <div class="car-display"><img class="car-art" src="gentra.svg" alt="Gentra mashinasi"><span>GENTRA</span></div>
+        </div>
+        <button id="startBtn" class="primary-btn">▶ O‘YINNI BOSHLASH</button>
+        <div class="menu-actions">
+          <button id="leaderBtn" class="glass-btn">🏆 Reyting</button>
+          <button id="garageBtn" class="glass-btn">🚘 Garaj</button>
+          <button id="helpBtn" class="glass-btn">ⓘ Yordam</button>
+        </div>
+      </div>
+      <aside class="leader-preview">
+        <h3>🥇 TOP O‘YINCHILAR</h3>
+        <div id="previewList"></div>
+      </aside>
+    </section>
+
+    <section id="game" class="screen game-screen hidden">
+      <div class="hud">
+        <div class="hud-card fuel-card"><span>⛽ GAS</span><strong id="fuelText">100%</strong><div class="fuel-track"><i id="fuelBar"></i></div></div>
+        <div class="hud-card"><span>🪙 TANGA</span><strong id="runCoins">0</strong></div>
+        <div class="hud-card"><span>📍 MASOFA</span><strong><b id="distance">0</b> m</strong></div>
+        <button id="pauseBtn" class="pause-btn" aria-label="Pauza">Ⅱ</button>
+      </div>
+      <div class="road-wrap">
+        <canvas id="road" aria-label="MASHINA poyga o‘yini"></canvas>
+        <div class="toast" id="toast"></div>
+      </div>
+      <div class="game-bottom">
+        <div class="hint">← → yoki A / D • Nitro: SPACE</div>
+        <div class="controls">
+          <button id="leftBtn" class="control-btn">◀</button>
+          <button id="nitroBtn" class="nitro-btn">⚡ NITRO</button>
+          <button id="rightBtn" class="control-btn">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="screen result-screen hidden">
+      <div class="result-panel">
+        <div class="trophy">🏆</div><div class="eyebrow">MASHINA • NATIJA</div>
+        <h2 id="resultTitle">YANGI REKORD!</h2>
+        <div class="big-score" id="finalDistance">0 m</div>
+        <div class="result-stats"><span>🪙 Tanga: <b id="finalCoins">0</b></span><span>⛽ Qolgan gas: <b id="finalFuel">0%</b></span></div>
+        <button id="againBtn" class="primary-btn">↻ QAYTA O‘YNASH</button>
+        <button id="homeBtn" class="glass-btn wide">⌂ BOSH MENYU</button>
+      </div>
+    </section>
+
+    <section id="leaderModal" class="modal hidden">
+      <div class="modal-panel"><button class="close" data-close="leaderModal">×</button><h2>🏆 REYTING</h2><p class="muted">Ushbu qurilmadagi eng yaxshi natijalar</p><div id="leaderList"></div><button id="clearScores" class="danger-btn">Reytingni tozalash</button></div>
+    </section>
+    <section id="garageModal" class="modal hidden">
+      <div class="modal-panel"><button class="close" data-close="garageModal">×</button><h2>🚘 GARAJ</h2><p class="muted">Tiko sizga bepul beriladi. Boshqa mashinalar tangaga ochiladi.</p><div id="garageList"></div></div>
+    </section>
+    <section id="helpModal" class="modal hidden">
+      <div class="modal-panel"><button class="close" data-close="helpModal">×</button><h2>ⓘ QANDAY O‘YNALADI?</h2><p>Yo‘ldagi mashinalardan qoching, tangalarni yig‘ing va gasni kuzatib boring. Har 100 metrda tezlik va qiyinchilik oshadi. Yo‘l chiziqlari va to‘siqlar cheksiz davom etadi.</p><p><b>Boshqaruv:</b> ← → yoki A / D — burilish, SPACE — nitro. Telefonda ekrandagi tugmalardan foydalaning.</p><p>O‘z rekord masofangizdan o‘tsangiz, <b>“REKORD QO‘YILDI!”</b> xabari chiqadi.</p></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
